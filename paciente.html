@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Paciente</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="menu">
+  <div class="logo">
+    <img src="logo.png">
+    <span>Paciente</span>
+  </div>
+
+  <nav id="navMenu">
+    <button class="menu-btn">Inicio</button>
+  </nav>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</div>
+
+<div id="clock"></div>
+
+<div class="card">
+  <h2>Mis medicamentos</h2>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Medicamento</th>
+          <th>Hora</th>
+          <th>Indicaciones</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="tablaPaciente"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Registro de salud</h2>
+
+  <form id="saludForm">
+    <input id="glucosa" placeholder="Glucosa">
+    <input id="temperatura" placeholder="Temperatura">
+    <input id="saturacion" placeholder="Saturación">
+    <button class="btn">Guardar</button>
+  </form>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Glucosa</th>
+          <th>Temp</th>
+          <th>Sat</th>
+        </tr>
+      </thead>
+      <tbody id="tablaSalud"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="paciente.js"></script>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navMenu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

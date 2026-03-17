@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Panel Pediatra</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="menu">
+  <div class="logo">
+    <img src="logo.png">
+    <span>Panel</span>
+  </div>
+
+  <nav id="navMenu">
+    <button class="menu-btn">Pacientes</button>
+  </nav>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</div>
+
+<div id="clock"></div>
+
+<div class="card">
+  <h2>Agregar paciente</h2>
+  <form id="formPaciente">
+    <input id="nombrePaciente" placeholder="Nombre" required>
+    <input id="usuarioPaciente" placeholder="Usuario" required>
+    <input id="passPaciente" placeholder="Contraseña" required>
+    <button class="btn">Guardar</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Pacientes</h2>
+  <ul id="listaPacientes"></ul>
+</div>
+
+<div class="card">
+  <h2>Medicamentos</h2>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Medicamento</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Instrucciones</th>
+        </tr>
+      </thead>
+      <tbody id="tablaRecordatorios"></tbody>
+    </table>
+  </div>
+
+  <form id="formRecordatorio">
+    <input id="medicamento" placeholder="Medicamento" required>
+    <input type="date" id="fecha" required>
+    <input type="time" id="hora" required>
+    <input id="dias" placeholder="Días">
+    <input id="instrucciones" placeholder="Instrucciones">
+    <button class="btn">Agregar</button>
+  </form>
+</div>
+
+<script src="panel.js"></script>
+
+<script>
+function toggleMenu(){
+  document.getElementById("navMenu").classList.toggle("active");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RIMIA</title>
+  <link rel="stylesheet" href="styles.css" />
+
+
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RIMIA">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+
+<header class="menu">
+  <div class="logo">
+    <h2>RIMIA</h2>
+  </div>
+
+  <nav>
+   
+<a href="../paciente.html">
+  <button class="menu-btn">Volver</button>
+   </a>
+
+   <a href="../index.html">
+  <button class="menu-btn">🚪Cerrar Sesion</button>
+   </a>
+
+   
+  </nav>
+</header>
+
+
+
+<body>
+
+
+
+
+
+  <!--  PANTALLA PRINCIPAL -->
+  <div class="app" id="app">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-brand">
+        <img id="brand-logo" class="brand-logo" src="logo.png" alt="Logo" onerror="this.classList.add('d-none')" />
+        <div class="header-text">
+          <h1 class="app-name">RIMIA</h1>
+          <p class="app-tagline">Tu asistente personal</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="open-settings" title="Configuración" aria-label="Abrir configuración">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06-.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- BARRA DE EMERGENCIA -->
+    <div class="emergency-bar">
+      <button class="emergency-btn" id="emergency-btn" aria-label="Botón de emergencia">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4m0 4h.01"/>
+        </svg>
+        EMERGENCIA
+      </button>
+    </div>
+
+    <!-- AREA DE CHAT -->
+    <main class="chat-area" id="chat-area" role="log" aria-live="polite" aria-label="Conversación">
+      <div class="chat-messages" id="chat-messages"></div>
+    </main>
+
+    <!-- AREA DE ENTRADA -->
+    <footer class="input-area">
+      <button class="mic-btn" id="mic-btn" aria-label="Hablar con RIMIA">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zm5 9a5 5 0 0 1-10 0H5a7 7 0 0 0 14 0h-2zm-5 8v2H9v2h6v-2h-3v-2z"/>
+        </svg>
+        <span id="mic-label">Hablar</span>
+      </button>
+      <div class="text-row">
+        <input
+          type="text"
+          id="text-input"
+          placeholder="Escribe un mensaje aquí..."
+          autocomplete="off"
+          aria-label="Escribe tu mensaje"
+        />
+        <button class="send-btn" id="send-btn" aria-label="Enviar mensaje">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2 21l21-9L2 3v7l15 2-15 2z"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- OVERLAY OSCURO  -->
+  <div class="overlay d-none" id="overlay"></div>
+
+  <!-- PANEL DE CONFIGURACION -->
+  <aside class="settings-panel" id="settings-panel" aria-label="Configuración">
+    <div class="settings-header">
+      <h2>Configuración</h2>
+      <button class="icon-btn close-btn" id="close-settings" aria-label="Cerrar configuración">✕</button>
+    </div>
+
+    <!-- CONTACTOS DE EMERGENCIA -->
+    <div class="settings-section">
+      <h3 class="section-title">Contactos de Emergencia</h3>
+      <div id="contacts-list"></div>
+      <div class="add-contact-form">
+        <input type="text"  id="contact-name"  placeholder="Nombre completo"    maxlength="60" />
+        <input type="tel"   id="contact-phone" placeholder="Número de teléfono" maxlength="20" />
+        <button class="add-contact-btn" id="add-contact-btn">+ Agregar contacto</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL: SELECCION DE CONTACTO EMERGENCIA  -->
+  <div class="modal-overlay d-none" id="emergency-modal-overlay" role="dialog" aria-modal="true" aria-label="Seleccionar contacto de emergencia">
+    <div class="modal">
+      <div class="modal-emergency-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0zM12 9v4m0 4h.01"/>
+        </svg>
+      </div>
+      <h2>¿A quién llamo?</h2>
+      <p>Selecciona el contacto de emergencia</p>
+      <div id="emergency-contacts-list"></div>
+      <button class="modal-cancel-btn" id="cancel-emergency">Cancelar</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+
+
+
+</body>
+</html>

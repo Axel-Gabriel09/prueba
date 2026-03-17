@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Panel Médico</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RIMIA">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+</head>
+
+<header class="menu">
+  <div class="logo">
+    🩺 Geriatra
+  </div>
+
+  <nav>
+    <button class="menu-btn" onclick="goHome()">Inicio</button>
+    <button class="menu-btn" id="btnNuevoPaciente">➕ Nuevo paciente</button>
+    <button class="menu-btn" onclick="goHome()" id="btnLogout">🚪Cerrar Sesion</button>
+    <button class="menu-btn" id="themeToggle">🌙</button>
+  </nav>
+</header>
+<body>
+
+<!-- NAVBAR -->
+
+
+  <div class="nav-right">
+    <span id="clock"></span>
+    
+  </div>
+</nav>
+
+<!-- CONTENIDO -->
+<main class="container">
+
+  <!-- PACIENTES -->
+  <section id="pacientes" class="card">
+    <h3>👥 Mis pacientes</h3>
+    <button id="btnNuevoPaciente">➕ Nuevo paciente</button>
+    <div id="listaPacientes"></div>
+  </section>
+
+  <!-- MEDICAMENTOS -->
+  <section id="medicamentos" class="card">
+    <h3>💊 Medicamentos del paciente</h3>
+
+    <form id="reminderForm">
+      <input type="date" id="fecha" required />
+      <input type="time" id="hora" required />
+      <input type="text" id="medicamento" placeholder="Medicamento" required />
+      <input type="number" id="dias" placeholder="Cada cuántos días" min="1" required />
+      <textarea id="instrucciones" placeholder="Indicaciones"></textarea>
+      <button type="submit">Guardar medicamento</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Medicamento</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="tablaMedicamentos"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<div class="card">
+  <h3>Registros de salud del paciente</h3>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Glucosa</th>
+          <th>Temp</th>
+          <th>Sat</th>
+        </tr>
+      </thead>
+      <tbody id="tablaSaludPaciente">
+        <tr>
+          <td colspan="5">Selecciona un paciente</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<script src="panel.js"></script>
+<script src="theme.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js');
+}
+</script>
+
+</body>
+</html>
